@@ -1,4 +1,4 @@
-# Logs
+# --- SYSTEM & LOGS ---
 logs
 *.log
 npm-debug.log*
@@ -6,19 +6,41 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+.DS_Store
+Thumbs.db
 
-node_modules
-dist
-dist-ssr
-*.local
+# --- DEPENDENCIES ---
+node_modules/
+.pnp
+.pnp.js
 
-# Editor directories and files
+# --- SECRETS & ENVIRONMENT ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.secret
+
+# --- BUILD OUTPUT ---
+dist/
+dist-ssr/
+*.cache/
+build/
+
+# --- IDE & EDITORS ---
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# --- TESTING ---
+/coverage
+/.nyc_output
+
+# --- TYPESCRIPT (If applicable) ---
+*.tsbuildinfo

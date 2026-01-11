@@ -1,4 +1,5 @@
-import React from 'react';
+import React, {useRef} from 'react';
+import EmailFrameworkTester from './EmailFrameworkTester';
 
 const FeatureCard = ({ title, description, icon }) => (
   <div 
@@ -13,74 +14,174 @@ const FeatureCard = ({ title, description, icon }) => (
 );
 
 export default function App() {
+  const frameworkRef = useRef(null);
+  const ctaRef = useRef(null); // 1. Create the CTA Ref
+
+  // 2. Define the scroll logic
+  const scrollToCTA = () => {
+    ctaRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <div style={styles.container}>
       {/* Navigation */}
       <nav style={styles.nav}>
-        <div style={styles.logo}>VALSITE.</div>
+        <div style={styles.logo}>Admin Killer</div>
         <button 
-          style={styles.navBtn}
-          onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#e2e8f0'}
-          onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'white'}
-        >
-          Try Admin AI
-        </button>
+  style={{
+    ...styles.navBtn,
+    transition: 'background-color 0.2s ease' // Smooths the hover effect
+  }}
+  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#e2e8f0'}
+  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'white'}
+  onClick={() => window.open('https://play.google.com/store/apps/details?id=com.optimech.adminkiller', '_blank', 'noopener,noreferrer')}
+>
+  Try Admin AI
+</button>
       </nav>
 
       <main style={styles.main}>
         {/* Hero Section */}
-        <section style={styles.hero}>
-          <h1 style={styles.title}>
-            Stop <span style={{ color: '#64748b' }}>Reading.</span> <br />
-            Start <span style={styles.textGradient}>Extracting.</span>
-          </h1>
-          <p style={styles.subtitle}>
-            The 3-step framework used by executive admins to process 500+ emails daily. 
-            Master the flow, then automate it.
-          </p>
-          <button style={styles.primaryBtn}>
-            Learn the Framework
-          </button>
-        </section>
+        {/* Hero Section */}
+<section style={styles.hero}>
+  <div style={styles.urgencyBadge}>
+    📧 Email from Financial Aid in your inbox. Due date: unclear. 😰
+  </div>
+  <h1 style={styles.title}>
+    Stop <span style={{ color: '#ef4444' }}>Panicking</span> Over School Emails.<br />
+    <span style={styles.textGradient}>Understand & Reply in 60 Seconds.</span>
+  </h1>
+  <p style={styles.subtitle}>
+    The exact 3-step framework high-performing students use to decode admin emails, 
+    extract what matters, and send the perfect reply—without second-guessing.
+  </p>
+  <button 
+    style={styles.primaryBtn}
+    onClick={() => frameworkRef.current.scrollIntoView({ behavior: 'smooth' })}
+  >
+    Show Me The Framework →
+  </button>
+  <p style={styles.hookSubtext}>
+    ⚡ Free forever. No signup. Try it on your next email in 2 minutes.
+  </p>
+</section>
+
 
         {/* Framework Grid */}
         <section style={styles.grid}>
-          <FeatureCard 
-            icon="01"
-            title="Scan for Intent"
-            description="Ignore the fluff. Look for the 'Ask'. Is it an Action, Information, or a Confirmation? Categorize in < 2 seconds."
-          />
-          <FeatureCard 
-            icon="02"
-            title="The 2-Minute Rule"
-            description="If the reply takes less than 120 seconds, do it now. If not, it moves to the high-context queue."
-          />
-          <FeatureCard 
-            icon="03"
-            title="Context Mapping"
-            description="Identify deadlines and stakeholders immediately. Most student admins fail because they miss the 'Who'."
-          />
-        </section>
+  <FeatureCard 
+    icon="01"
+    title="Translate the Email"
+    description="Ignore the formal language. In one sentence, write what the school actually means. Example: 'They need my documents by Friday or my enrollment is delayed.'"
+  />
+  <FeatureCard 
+    icon="02"
+    title="Extract Your To-Do"
+    description="What exactly do they want from YOU? A form, a payment, a reply, or just confirmation? Write the one action required."
+  />
+  <FeatureCard 
+    icon="03"
+    title="Draft the Reply"
+    description="Reply in 3 parts: acknowledge, confirm what you'll do, ask anything unclear. This avoids mistakes and follow-up emails."
+  />
+</section>
+
+{/* Social Proof */}
+<section style={styles.socialProof}>
+  <p style={styles.socialText}>
+    "I've been using this for every financial aid email. Saved me from missing 2 deadlines already." 
+    <span style={styles.studentTag}>— Sarah, NYU '26</span>
+  </p>
+  <p style={styles.socialText}>
+    "My scholarship email was 800 words of legal jargon. This broke it down to: 'Sign the form by Tuesday.' Game changer."
+    <span style={styles.studentTag}>— Marcus, UCLA '25</span>
+  </p>
+</section>
+
+        <section ref={frameworkRef} style={styles.deepSection}>
+  <h2 style={styles.deepTitle}>
+    The Student Admin Email Framework
+  </h2>
+
+  <p style={styles.deepIntro}>
+    This is the exact mental process high-performing students use to never miss deadlines,
+    never misunderstand admin emails, and never send the wrong reply.
+  </p>
+
+  <div style={styles.deepGrid}>
+    <div style={styles.deepCard}>
+      <h3>1. Translate the Email</h3>
+      <p>
+        Schools write in legal and bureaucratic language. Your job is to rewrite it in plain English:
+      </p>
+      <p style={styles.example}>
+        “We require submission of supporting documentation by 17 May” →  
+        <b>“If I don’t upload my documents by Friday, my enrollment is delayed.”</b>
+      </p>
+    </div>
+
+    <div style={styles.deepCard}>
+      <h3>2. Extract Your Action</h3>
+      <p>
+        Every admin email wants one of four things:
+      </p>
+      <ul>
+        <li>Submit something</li>
+        <li>Pay something</li>
+        <li>Confirm something</li>
+        <li>Wait for something</li>
+      </ul>
+      <p>
+        Write down which one it is. This prevents panic and missed steps.
+      </p>
+    </div>
+
+    <div style={styles.deepCard}>
+      <h3>3. Draft a Safe Reply</h3>
+      <p>
+        A safe student reply always has three parts:
+      </p>
+      <ul>
+        <li>Acknowledge the email</li>
+        <li>Confirm what you will do</li>
+        <li>Ask if anything is unclear</li>
+      </ul>
+      <p style={styles.example}>
+        “Thanks for the update. I’ll upload the documents by Friday. Please let me know if anything else is required.”
+      </p>
+    </div>
+  </div>
+</section>
+
+<EmailFrameworkTester onCopyReply={scrollToCTA} />
+
+
 
         {/* CTA Section */}
-        <section style={styles.ctaBox}>
-          <div style={styles.ctaContent}>
-            <h2 style={styles.ctaTitle}>Too busy to follow the framework?</h2>
-            <p style={styles.ctaSubtitle}>
-              We built the <b>Student Admin Email Explainer AI</b> to apply these exact rules for you. 
-              Upload your inbox, get a prioritized task list.
-            </p>
-            <button 
-              style={styles.ctaBtn}
-              onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
-              onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
-            >
-              Boost My Inbox for Free
-            </button>
-          </div>
-          {/* Decorative Glow */}
-          <div style={styles.glow} />
-        </section>
+        {/* CTA Section */}
+<section ref={ctaRef} style={styles.ctaBox}>
+  <div style={styles.ctaContent}>
+    <h2 style={styles.ctaTitle}>Love the framework, but too busy to apply it?</h2>
+    <p style={styles.ctaSubtitle}>
+      The <b>Student Admin Email Explainer AI</b> runs this exact framework automatically. 
+      Upload any email, get your translation + action + reply in seconds.
+    </p>
+    <div style={styles.ctaBenefits}>
+      <span>✓ Works on phone</span>
+      <span>✓ No email access needed</span>
+      <span>✓ Free while we validate</span>
+    </div>
+    <button 
+  style={styles.ctaBtn}
+  onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+  onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+  onClick={() => window.open('https://play.google.com/store/apps/details?id=com.optimech.adminkiller', '_blank', 'noopener,noreferrer')}
+>
+  Try the AI Version (Free) →
+</button>
+  </div>
+  <div style={styles.glow} />
+</section>
       </main>
     </div>
   );
@@ -234,4 +335,70 @@ const styles = {
     filter: 'blur(64px)',
     opacity: 0.5,
   },
+  deepSection: {
+  marginBottom: '10rem',
+  padding: '4rem 2rem',
+  backgroundColor: 'rgba(15, 23, 42, 0.6)',
+  borderRadius: '2rem',
+},
+
+deepTitle: {
+  fontSize: 'clamp(2rem, 5vw, 3rem)',
+  fontWeight: 'bold',
+  textAlign: 'center',
+  marginBottom: '1rem',
+},
+
+deepIntro: {
+  textAlign: 'center',
+  color: '#94a3b8',
+  maxWidth: '40rem',
+  margin: '0 auto 3rem',
+  lineHeight: '1.6',
+},
+
+deepGrid: {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+  gap: '2rem',
+},
+
+deepCard: {
+  backgroundColor: '#020617',
+  padding: '2rem',
+  borderRadius: '1rem',
+  border: '1px solid #1e293b',
+},
+
+example: {
+  marginTop: '1rem',
+  color: '#dbeafe',
+},
+urgencyBadge: {
+  display: 'inline-block',
+  backgroundColor: 'rgba(239, 68, 68, 0.1)',
+  border: '1px solid rgba(239, 68, 68, 0.3)',
+  color: '#fca5a5',
+  padding: '0.75rem 1.5rem',
+  borderRadius: '9999px',
+  fontSize: '0.95rem',
+  fontWeight: '500',
+  marginBottom: '2rem',
+},
+hookSubtext: {
+  color: '#64748b',
+  fontSize: '0.95rem',
+  marginTop: '1.5rem',
+  fontStyle: 'italic',
+},
+
+ctaBenefits: {
+  display: 'flex',
+  gap: '2rem',
+  justifyContent: 'center',
+  flexWrap: 'wrap',
+  color: '#dbeafe',
+  fontSize: '0.95rem',
+  marginBottom: '2rem',
+},
 };
